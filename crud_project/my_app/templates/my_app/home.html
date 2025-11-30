@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}
+  home
+{% endblock title %}
+{% block content %}
+  <h1 class="text-center alert alert-success">This is Homepage</h1>
+
+  <div class="container">
+    <div class="row">
+        <div class="col-10 mx-auto alert alert-success">
+            <table class="table">
+                <thead>
+                    <tr>
+                    <th scope="col">SN</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Full NAME</th>
+                    <th scope="col">AGE</th>
+                    <th scope="col">IMAGE</th>
+                    <th scope="col">EMAIL</th>
+                    <th scope="col">MESSAGE</th>
+                    <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for i in data  %}
+                      
+                  
+                    <tr>
+                    <th scope="row">{{forloop.counter0}}</th>
+                    <th scope="row">{{i.id}}</th>
+                    <td>{{i.name}}</td>
+                    <td>{{i.age}}</td>
+                    <td>
+                      {% if i.image %}
+                      <img src="{{i.image.url}}" alt="" height="100px" width="100px">
+                       <!-- <video src="{{i.image.url.controls}}"></video> -->
+                      {% else %}
+                      <p>No Image To Show</p>
+                        
+                      {% endif %}
+                    </td>
+                    <td>{{i.email}}</td>
+                    <td>{{i.message}}</td>
+                    <td>
+                      <!-- <a href="{% url 'delete' i.id %}"><Button class="btn btn-danger">DELETE</Button></a> -->
+                     <Button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#{{i.id}}">DELETE</Button></a>
+                      <a href="{% url 'update' i.id %}"><Button class="btn btn-info">UPDATE</Button></a>
+                    </td>
+                    
+                    </tr>
+                    
+            <!-- Modal -->
+            <div class="modal fade" id="{{i.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">DELETE DATA</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <form method="POST" action="{% url 'delete' i.id %}">
+                    {% csrf_token %}
+                      <div class="modal-body">
+                        Do You Want To Delete Data ???
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">DELETE</button>
+                      </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+                {% endfor %}
+                   
+                </tbody>
+            </table>
+
+          <a href="{% url 'trash' %}"><button class="btn btn-danger" style="float:right;" type="submit">Trash</button></a>
+        </div>
+    </div>
+  </div>
+{% endblock content %}

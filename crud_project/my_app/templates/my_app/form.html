@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+  form
+{% endblock title %}
+{% block content %}
+  <h1 class="text-center alert alert-info">This is   FormPage</h1>
+  <div class="container">
+    <div class="row">
+        <div class="col-8 mx-auto alert alert-info">
+            <form method="POST" enctype="multipart/form-data" action="{% url 'form' %}">
+                {% csrf_token %}
+                {% if messages %}
+                  {% for message in messages %}
+                 <div id="msg">
+                   <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>Notification: </strong> {{message}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                  </div>
+                 </div>
+                                        
+                  {% endfor %}
+                {% endif %}
+                 <div class="mb-3">
+                    <label for="Name" class="form-label">FULL NAME</label>
+                    <input type="text" class="form-control" id="=Name" aria-describedby="emailHelp" name="name">
+                </div>
+                 <div class="mb-3">
+                    <label for="AGE" class="form-label">AGE</label>
+                    <input type="number" class="form-control" id="AGE" aria-describedby="emailHelp" name="age">
+                </div>
+                 <div class="mb-3">
+                    <label for="image" class="form-label">Image</label>
+                    <input type="file" class="form-control" id="image" aria-describedby="emailHelp" name="image">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
+                </div>
+                <div class="mb-3">
+                <label for="floatingTextarea2">Message</label>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" name="message"></textarea>
+                </div>
+        
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+    <script>
+      setTimeout(()=>{
+       const msg = document.getElementById('msg')
+       if (msg){
+        msg.style.display='none'
+       }
+      },5000)
+    </script>
+  </div>
+{% endblock content %}
